@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Generator App v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-xl shadow-lg max-w-lg w-full">
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Prompt Generator Pro</h1>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Topik Utama</label>
+                <input type="text" id="topic" placeholder="Contoh: Strategi Pemasaran Digital" 
+                    class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Gaya Bahasa</label>
+                    <select id="tone" class="w-full mt-1 p-2 border border-gray-300 rounded-md outline-none">
+                        <option value="Formal">Formal</option>
+                        <option value="Santai">Santai</option>
+                        <option value="Teknis">Teknis</option>
+                        <option value="Persuasif">Persuasif (Menghimbau)</option>
+                        <option value="Puitis">Puitis</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Bahasa Output</label>
+                    <select id="language" class="w-full mt-1 p-2 border border-gray-300 rounded-md outline-none">
+                        <option value="Bahasa Indonesia">Indonesia</option>
+                        <option value="English">English</option>
+                        <option value="日本語 (Japanese)">Jepang</option>
+                        <option value="العربية (Arabic)">Arab</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Format / Kategori</label>
+                <select id="outputType" class="w-full mt-1 p-2 border border-gray-300 rounded-md outline-none">
+                    <option value="Artikel Blog">Artikel Blog</option>
+                    <option value="Script Video YouTube">Script Video YouTube</option>
+                    <option value="Email Bisnis">Email Bisnis</option>
+                    <option value="Thread Twitter/X">Thread Twitter/X</option>
+                    <option value="Kode Program (Logic)">Kode Program</option>
+                    <option value="Soal Ujian/Quiz">Soal Ujian/Quiz</option>
+                </select>
+            </div>
+
+            <button onclick="generatePrompt()" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md transition duration-200">
+                Generate Prompt
+            </button>
+        </div>
+
+        <hr class="my-6">
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1 text-right">Hasil Prompt:</label>
+            <textarea id="resultArea" readonly rows="6" 
+                class="w-full p-3 bg-gray-50 border border-gray-200 rounded-md text-sm text-gray-600 italic"></textarea>
+            
+            <button onclick="copyText()" 
+                class="mt-2 text-sm text-blue-600 hover:underline flex items-center justify-end w-full font-semibold">
+                Salin ke Clipboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function generatePrompt() {
+            const topic = document.getElementById('topic').value;
+            const tone = document.getElementById('tone').value;
+            const outputType = document.getElementById('outputType').value;
+            const language = document.getElementById('language').value;
+
+            if (!topic) {
+                alert("Mohon isi topik utama!");
+                return;
+            }
+
+            // Logika penggabungan prompt yang lebih kompleks
+            const promptResult = `Tuliskan sebuah ${outputType} mengenai "${topic}". 
+Gunakan ${language} dengan gaya bahasa yang ${tone}. 
+Pastikan hasilnya mendalam, akurat secara data, dan disesuaikan dengan format ${outputType}. 
+Tolong buatkan secara lengkap dari awal sampai selesai.`;
+
+            document.getElementById('resultArea').value = promptResult;
+        }
+
+        function copyText() {
+            const text = document.getElementById('resultArea');
+            if (text.value) {
+                text.select();
+                navigator.clipboard.writeText(text.value);
+                alert("Prompt berhasil disalin!");
+            }
+        }
+    </script>
+
+</body>
+</html>
